@@ -5,7 +5,6 @@ import App from './App.vue'
 import router from '../router'
 // Bootstrap CSS
 import 'bootstrap/dist/css/bootstrap.min.css'
-// Bootstrap Bundle JS（含 Popper）
-import 'bootstrap/dist/js/bootstrap.bundle.min.js'
+// 未使用 Bootstrap JS 元件（無 data-bs 屬性），僅保留 CSS，避免多餘的 JS 體積
 const head = createHead()
-createApp(App).use(router,head).mount('#app')
+createApp(App).use(router).use(head).mount('#app')

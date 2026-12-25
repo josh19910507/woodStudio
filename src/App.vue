@@ -1,7 +1,6 @@
 <template>
   <Header />
-  <transition name="page-fade" mode="out-in">
-    <main class="fullwidth">
+  <main class="fullwidth">
       <div class="router-navigation">
         
 
@@ -14,15 +13,14 @@
           </router-view>
         </div>
       </div>
-    </main>
-  </transition>
+  </main>
   <Footer />
 </template>
 
 <script setup>
 import Header from './components/Header.vue'
 import Footer from './components/Footer.vue'
-import { onMounted, onUnmounted, inject, watch, nextTick, provide, computed } from 'vue'
+import { onMounted, onUnmounted, watch, nextTick, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
 const route = useRoute()
@@ -36,9 +34,6 @@ const routeOrder = [
   { path: '/Construction', name: 'Construction' },
   { path: '/QA', name: 'QA' }
 ]
-
-// 從 Header 注入的關閉選單函數
-const closeMenu = inject('closeMenu', () => {})
 
 let observer = null
 
@@ -62,11 +57,6 @@ const hasPrevRoute = computed(() => {
 // 判斷是否有下一頁
 const hasNextRoute = computed(() => {
   return currentRouteIndex.value < routeOrder.length - 1 && currentRouteIndex.value !== -1
-})
-
-// 是否顯示箭頭 (首頁可能不需要)
-const showArrows = computed(() => {
-  return currentRouteIndex.value !== -1
 })
 
 // 導航到上一頁
@@ -155,24 +145,6 @@ function observeElements() {
   })
 }
 
-// 滾動到聯絡區域的函數
-function scrollToFooter(event) {
-  if (event) {
-    event.preventDefault()
-  }
-  
-  const footer = document.getElementById('contact')
-  
-  if (footer) {
-    footer.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }
-  
-  closeMenu()
-}
-
-// 提供函數給子組件使用
-provide('scrollToFooter', scrollToFooter)
-
 onMounted(() => {
   initObserver()
   observeElements()
@@ -187,8 +159,6 @@ watch(
   async () => {
     await nextTick()
     observeElements()
-    // 路由切換後滾動到頂部
-    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 )
 
@@ -301,17 +271,6 @@ onUnmounted(() => {
 <style scoped>
 /* ===== 局部樣式 - 只給 App.vue 使用 ===== */
 
-/* 頁面切換動畫 */
-.page-fade-enter-active,
-.page-fade-leave-active {
-  transition: opacity 0.4s ease;
-}
-
-.page-fade-enter-from,
-.page-fade-leave-to {
-  opacity: 0;
-}
-
 /* 滑動動畫 */
 .slide-enter-active,
 .slide-leave-active {
@@ -353,54 +312,6 @@ onUnmounted(() => {
   min-width: 0;
 }
 
-/* 導航箭頭 - 固定在畫面上,滾動時不移動 */
-.nav-arrow {
-  flex-shrink: 0;
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(10px);
-  border: 2px solid #b48a60;
-  color: #b48a60;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  position: fixed;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 1000;
-}
-
-.nav-arrow-left {
-  left: 20px;
-}
-
-.nav-arrow-right {
-  right: 20px;
-}
-
-.nav-arrow:hover:not(:disabled) {
-  background: #b48a60;
-  color: white;
-  transform: translateY(-50%) scale(1.1);
-  box-shadow: 0 6px 20px rgba(180, 138, 96, 0.3);
-}
-
-.nav-arrow:disabled {
-  opacity: 0.3;
-  cursor: not-allowed;
-  border-color: #ccc;
-  color: #ccc;
-}
-
-.nav-arrow:active:not(:disabled) {
-  transform: translateY(-50%) scale(0.95);
-}
-
 /* 響應式設計 */
 @media (max-width: 1200px) {
   .router-navigation {
@@ -408,23 +319,9 @@ onUnmounted(() => {
     padding: 15px;
   }
   
-  .nav-arrow {
-    width: 50px;
-    height: 50px;
-  }
   
-  .nav-arrow-left {
-    left: 15px;
-  }
   
-  .nav-arrow-right {
-    right: 15px;
-  }
   
-  .nav-arrow svg {
-    width: 24px;
-    height: 24px;
-  }
 }
 
 @media (max-width: 768px) {
@@ -433,37 +330,13 @@ onUnmounted(() => {
     padding: 10px;
   }
   
-  .nav-arrow {
-    width: 44px;
-    height: 44px;
-  }
   
-  .nav-arrow-left {
-    left: 10px;
-  }
   
-  .nav-arrow-right {
-    right: 10px;
-  }
   
-  .nav-arrow svg {
-    width: 20px;
-    height: 20px;
-  }
 }
 
 @media (max-width: 480px) {
-  .nav-arrow {
-    width: 40px;
-    height: 40px;
-  }
   
-  .nav-arrow-left {
-    left: 5px;
-  }
   
-  .nav-arrow-right {
-    right: 5px;
-  }
 }
 </style>

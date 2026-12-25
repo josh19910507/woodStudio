@@ -2,7 +2,7 @@
   <div class="product-page">
     <!-- Hero Banner -->
     <section class="hero-banner">
-      <img src="../assets/images/室內設計1.jpg" alt="木門主題" class="hero-image" />
+      <img src="../assets/images/室內設計1.jpg" alt="室內設計主題" class="hero-image" loading="eager" fetchpriority="high" decoding="async" />
       <div class="hero-overlay">
         <h1>設計師進駐</h1>
         <p>探索我們的優質產品系列</p>
@@ -16,7 +16,7 @@
         <h2>設計作品集</h2>
 
         <div class="carousel-container">
-          <button class="carousel-btn prev" @click="prevSlide" :disabled="currentIndex === 0">←</button>
+          <button class="carousel-btn prev" @click="prevSlide" :disabled="currentIndex === 0" aria-label="設計作品集：上一組">←</button>
 
           <div class="carousel-wrapper">
             <div
@@ -38,6 +38,7 @@
                     :src="getImageUrl(product.images[product.currentImageIndex])" 
                     :alt="product.name" 
                     class="product-image"
+                    loading="lazy" decoding="async"
                     @click="openLightbox(product)"
                   />
                   
@@ -47,11 +48,13 @@
                       class="card-nav-btn prev" 
                       @click.stop="prevCardImage(product)"
                       :disabled="product.currentImageIndex === 0"
+                      :aria-label="`${product.name}：上一張圖片`"
                     >❮</button>
                     <button 
                       class="card-nav-btn next" 
                       @click.stop="nextCardImage(product)"
                       :disabled="product.currentImageIndex === product.images.length - 1"
+                      :aria-label="`${product.name}：下一張圖片`"
                     >❯</button>
                   </div>
 
@@ -79,7 +82,7 @@
             </div>
           </div>
 
-          <button class="carousel-btn next" @click="nextSlide" :disabled="currentIndex >= maxIndex">→</button>
+          <button class="carousel-btn next" @click="nextSlide" :disabled="currentIndex >= maxIndex" aria-label="設計作品集：下一組">→</button>
         </div>
 
       </div>
@@ -89,24 +92,27 @@
     <Teleport to="body">
       <div v-if="lightboxOpen" class="lightbox" @click="closeLightbox">
         <div class="lightbox-content" @click.stop>
-          <button class="lightbox-close" @click="closeLightbox">✕</button>
+          <button class="lightbox-close" @click="closeLightbox" aria-label="關閉大圖">✕</button>
           
           <div class="lightbox-image-container">
             <button 
               class="lightbox-nav prev" 
               @click="prevLightboxImage"
+              aria-label="上一張大圖"
               v-if="currentProduct && currentProduct.images.length > 1"
             >❮</button>
             
             <img 
               :src="getImageUrl(currentProduct?.images[lightboxImageIndex])" 
-              :alt="currentProduct?.name"
+              :alt="currentProduct?.name || '設計作品大圖'"
               class="lightbox-image"
+              decoding="async"
             />
             
             <button 
               class="lightbox-nav next" 
               @click="nextLightboxImage"
+              aria-label="下一張大圖"
               v-if="currentProduct && currentProduct.images.length > 1"
             >❯</button>
           </div>
@@ -127,7 +133,9 @@
               :src="getImageUrl(img)"
               :class="{ active: idx === lightboxImageIndex }"
               @click="lightboxImageIndex = idx"
+              :alt="`${currentProduct?.name || '設計作品'}縮圖 ${idx + 1}`"
               class="thumbnail"
+              loading="lazy" decoding="async"
             />
           </div>
         </div>

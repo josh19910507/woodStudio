@@ -1,7 +1,8 @@
 {
-  "name": "wood",
+  "name": "wood-studio",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "鼎揚匠心木作官方網站 — 木門、大門、設計作品與施工工法介紹",
   "type": "module",
   "scripts": {
     "dev": "vite",

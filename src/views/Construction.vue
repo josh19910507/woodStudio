@@ -4,7 +4,7 @@
     <!-- Hero Banner -->
     <section class="hero-banner">
       <div class="hero-parallax">
-        <img src="../assets/images/工法1.jpg" alt="工法" class="hero-image" />
+        <img src="../assets/images/工法1.jpg" alt="施工工法主題" class="hero-image" loading="eager" fetchpriority="high" decoding="async" />
       </div>
       <div class="hero-overlay">
         <div class="hero-content">
@@ -34,6 +34,7 @@
             :src="getImageUrl(step.imageName)"
             :alt="step.title"
             class="step-image"
+            loading="lazy" decoding="async"
           />
 
           <div class="step-content">

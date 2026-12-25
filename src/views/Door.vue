@@ -3,7 +3,7 @@
     <!-- Hero Banner -->
     <section class="hero-banner">
       <div class="hero-parallax">
-        <img src="../assets/images/木門1.jpg" alt="木門主題" class="hero-image" />
+        <img src="../assets/images/木門1.jpg" alt="木門主題" class="hero-image" loading="eager" fetchpriority="high" decoding="async" />
       </div>
       <div class="hero-overlay">
         <div class="hero-content">
@@ -32,7 +32,7 @@
         </div>
 
         <div class="carousel-container">
-          <button class="carousel-btn prev" @click="prevSlide" :disabled="currentIndex === 0">
+          <button class="carousel-btn prev" @click="prevSlide" :disabled="currentIndex === 0" aria-label="木門選品：上一組">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <polyline points="15 18 9 12 15 6"></polyline>
             </svg>
@@ -53,6 +53,7 @@
                     :src="getWoodImageUrl(product.imageName)"
                     :alt="product.name"
                     class="product-image"
+                    loading="lazy" decoding="async"
                   />
                   
                 </div>
@@ -64,7 +65,7 @@
             </div>
           </div>
 
-          <button class="carousel-btn next" @click="nextSlide" :disabled="currentIndex >= maxIndex">
+          <button class="carousel-btn next" @click="nextSlide" :disabled="currentIndex >= maxIndex" aria-label="木門選品：下一組">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <polyline points="9 18 15 12 9 6"></polyline>
             </svg>
@@ -86,7 +87,7 @@
         </div>
 
         <div class="carousel-container">
-          <button class="carousel-btn prev" @click="prevSlide2" :disabled="currentIndex2 === 0">
+          <button class="carousel-btn prev" @click="prevSlide2" :disabled="currentIndex2 === 0" aria-label="主題色彩：上一組">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <polyline points="15 18 9 12 15 6"></polyline>
             </svg>
@@ -107,6 +108,7 @@
                     :src="getWoodImageUrl(product.imageName)"
                     :alt="product.name"
                     class="product-image"
+                    loading="lazy" decoding="async"
                   />
                   
                 </div>
@@ -118,7 +120,7 @@
             </div>
           </div>
 
-          <button class="carousel-btn next" @click="nextSlide2" :disabled="currentIndex2 >= maxIndex2">
+          <button class="carousel-btn next" @click="nextSlide2" :disabled="currentIndex2 >= maxIndex2" aria-label="主題色彩：下一組">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <polyline points="9 18 15 12 9 6"></polyline>
             </svg>
@@ -145,13 +147,15 @@
       :key="theme.id"
       class="color-theme-block"
     >
-      <div
+      <button
+        type="button"
         class="theme-header"
+        :aria-expanded="activeTheme === index"
         @click="toggleTheme(index)"
       >
-        <h3 class="theme-title">{{ theme.title }}</h3>
-        <span class="toggle-icon">{{ activeTheme === index ? '▲' : '▼' }}</span>
-      </div>
+        <span class="theme-title">{{ theme.title }}</span>
+        <span class="toggle-icon" aria-hidden="true">{{ activeTheme === index ? '▲' : '▼' }}</span>
+      </button>
 
       <!-- ✅ 顏色內容：只有打開的主題才顯示 -->
       <transition name="fade">
@@ -160,14 +164,15 @@
           class="colors-grid"
         >
           <div
-            v-for="color in theme.colors"
+            v-for="(color, colorIndex) in theme.colors"
             :key="color.id"
             class="color-card"
           >
             <img
               :src="getWoodImageUrl(color.imageName)"
-              :alt="color.name"
+              :alt="color.name || `${theme.title}色樣 ${colorIndex + 1}`"
               class="color-image"
+              loading="lazy" decoding="async"
             />
             <div class="color-overlay">
               <p class="color-name">{{ color.name }}</p>
@@ -1084,6 +1089,11 @@ transform: scale(1.03);
   padding-left: 10px;
 }
 .theme-header {
+  width: 100%;
+  border: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
   display: flex;
   justify-content: space-between;
   align-items: center;

@@ -2,7 +2,7 @@
   <div class="qa-page">
     <!-- 頁首區 -->
     <section class="hero-banner">
-      <img src="../assets/images/QA.jpeg" alt="木材公司 Q&A" class="hero-image" />
+      <img src="../assets/images/QA.jpeg" alt="木材公司 Q&A" class="hero-image" loading="eager" fetchpriority="high" decoding="async" />
       <div class="hero-overlay">
         <h1>常見問題 Q&A</h1>
         <p>了解更多關於我們木作產品與服務的資訊</p>
@@ -16,7 +16,7 @@
         <h2>客戶最常詢問的問題</h2>
 
         <div v-for="(item, index) in faqs" :key="index" class="qa-item">
-          <button class="qa-question" @click="toggle(index)">
+          <button class="qa-question" @click="toggle(index)" :aria-expanded="activeIndex === index">
             <span>{{ item.question }}</span>
             <span class="arrow" :class="{ open: activeIndex === index }">⌄</span>
           </button>
