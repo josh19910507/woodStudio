@@ -3,7 +3,7 @@
     <!-- Hero Banner -->
     <section class="hero-banner">
       <div class="hero-parallax">
-        <img src="../assets/images/大門1.png" alt="大門主題" class="hero-image" />
+        <img src="../assets/images/大門1.png" alt="大門主題" class="hero-image" loading="eager" fetchpriority="high" decoding="async" />
       </div>
       <div class="hero-overlay">
         <div class="hero-content">
@@ -45,7 +45,7 @@
           </div>
           
           <div class="carousel-container">
-            <button class="carousel-btn prev" @click="prevGeneral" :disabled="generalIndex === 0">
+            <button class="carousel-btn prev" @click="prevGeneral" :disabled="generalIndex === 0" aria-label="鑄鋁門：上一組">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <polyline points="15 18 9 12 15 6"></polyline>
               </svg>
@@ -64,8 +64,9 @@
                   <div class="product-image-wrapper">
                     <img
                       :src="getImageUrl(product.imageName)"
-                      :alt="product.name"
+                      :alt="product.name || `鑄鋁門款式 ${product.imageName.replace(/\.[^.]+$/, '')}`"
                       class="product-image"
+                      loading="lazy" decoding="async"
                     />
                   </div>
                   <div class="product-info">
@@ -76,7 +77,7 @@
               </div>
             </div>
 
-            <button class="carousel-btn next" @click="nextGeneral" :disabled="generalIndex >= maxGeneralIndex">
+            <button class="carousel-btn next" @click="nextGeneral" :disabled="generalIndex >= maxGeneralIndex" aria-label="鑄鋁門：下一組">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <polyline points="9 18 15 12 9 6"></polyline>
               </svg>
@@ -98,7 +99,7 @@
           </div>
           
           <div class="carousel-container">
-            <button class="carousel-btn prev" @click="prevPressed" :disabled="pressedIndex === 0">
+            <button class="carousel-btn prev" @click="prevPressed" :disabled="pressedIndex === 0" aria-label="外玄關門：上一組">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <polyline points="15 18 9 12 15 6"></polyline>
               </svg>
@@ -117,8 +118,9 @@
                   <div class="product-image-wrapper">
                     <img
                       :src="getImageUrl(product.imageName)"
-                      :alt="product.name"
+                      :alt="product.name || `外玄關門款式 ${product.imageName.replace(/\.[^.]+$/, '')}`"
                       class="product-image"
+                      loading="lazy" decoding="async"
                     />
                     <div class="product-overlay">
                     </div>
@@ -131,7 +133,7 @@
               </div>
             </div>
 
-            <button class="carousel-btn next" @click="nextPressed" :disabled="pressedIndex >= maxPressedIndex">
+            <button class="carousel-btn next" @click="nextPressed" :disabled="pressedIndex >= maxPressedIndex" aria-label="外玄關門：下一組">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <polyline points="9 18 15 12 9 6"></polyline>
               </svg>
@@ -153,7 +155,7 @@
           </div>
           
           <div class="carousel-container">
-            <button class="carousel-btn prev" @click="prevAluminum" :disabled="aluminumIndex === 0">
+            <button class="carousel-btn prev" @click="prevAluminum" :disabled="aluminumIndex === 0" aria-label="內玄關門：上一組">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <polyline points="15 18 9 12 15 6"></polyline>
               </svg>
@@ -172,8 +174,9 @@
                   <div class="product-image-wrapper">
                     <img
                       :src="getImageUrl(product.imageName)"
-                      :alt="product.name"
+                      :alt="product.name || `內玄關門款式 ${product.imageName.replace(/\.[^.]+$/, '')}`"
                       class="product-image"
+                      loading="lazy" decoding="async"
                     />
                   </div>
                   <div class="product-info">
@@ -184,7 +187,7 @@
               </div>
             </div>
 
-            <button class="carousel-btn next" @click="nextAluminum" :disabled="aluminumIndex >= maxAluminumIndex">
+            <button class="carousel-btn next" @click="nextAluminum" :disabled="aluminumIndex >= maxAluminumIndex" aria-label="內玄關門：下一組">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <polyline points="9 18 15 12 9 6"></polyline>
               </svg>
@@ -215,8 +218,9 @@
             <div class="color-image-wrapper">
               <img
                 :src="getImageUrl(color.imageName)"
-                :alt="color.name"
+                :alt="color.name || `大門顏色選項 ${color.imageName.replace(/\.[^.]+$/, '')}`"
                 class="color-image"
+                loading="lazy" decoding="async"
               />
             </div>
             <p class="color-desc">{{ color.shortDesc }}</p>

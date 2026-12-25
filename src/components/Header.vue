@@ -5,7 +5,7 @@
       <div class="brand">鼎揚匠心木作</div>
 
       <!-- 桌面選單 -->
-      <nav class="desktop-menu">
+      <nav class="desktop-menu" aria-label="主選單">
         <ul>
           <li><router-link to="/">木門</router-link></li>
           <li><router-link to="/BigDoor">大門</router-link></li>
@@ -13,19 +13,15 @@
           <li><router-link to="/Construction">工法</router-link></li>
           <li><router-link to="/QA">Q&A</router-link></li>
           <li>
-            <router-link
-              to="#contact"
-              class="btn-contact"
-              @click.native="scrollToFooter"
-            >
+            <a href="#contact" class="btn-contact" @click.prevent="scrollToFooter">
               聯絡我們
-            </router-link>
+            </a>
           </li>
         </ul>
       </nav>
 
       <!-- 行動版按鈕 -->
-      <button class="menu-toggle" @click="toggleMenu" aria-label="選單開關">
+      <button class="menu-toggle" @click="toggleMenu" aria-label="選單開關" :aria-expanded="menuOpen" aria-controls="mobile-menu">
         <span v-if="!menuOpen">☰</span>
         <span v-else>✕</span>
       </button>
@@ -33,7 +29,7 @@
 
     <!-- 行動版下拉選單 -->
     <transition name="slide-fade">
-      <nav v-if="menuOpen" class="mobile-menu">
+      <nav v-if="menuOpen" id="mobile-menu" class="mobile-menu" aria-label="行動版選單">
         <ul>
           <li><router-link to="/">木門</router-link></li>
           <li><router-link to="/BigDoor">大門</router-link></li>
@@ -41,13 +37,9 @@
           <li><router-link to="/Construction">工法</router-link></li>
           <li><router-link to="/QA">Q&A</router-link></li>
           <li>
-            <router-link
-              to="#contact"
-              class="btn-contact"
-              @click.native="scrollToFooter"
-            >
+            <a href="#contact" class="btn-contact" @click.prevent="scrollToFooter">
               聯絡我們
-            </router-link>
+            </a>
           </li>
         </ul>
       </nav>

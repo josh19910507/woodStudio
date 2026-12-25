@@ -1,7 +1,8 @@
 {
-  "name": "wood",
+  "name": "wood-studio",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "鼎揚匠心木作官方網站 — 木門、大門、設計作品與施工工法介紹",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -16,7 +17,10 @@
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.1",
-    "vite": "npm:rolldown-vite@7.1.14"
+    "sharp": "^0.35.6",
+    "svgo": "^4.1.0",
+    "vite": "npm:rolldown-vite@7.1.14",
+    "vite-plugin-image-optimizer": "^2.0.3"
   },
   "overrides": {
     "vite": "npm:rolldown-vite@7.1.14"
