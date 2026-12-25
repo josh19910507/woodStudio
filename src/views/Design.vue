@@ -263,7 +263,18 @@ onUnmounted(() => {
   document.body.style.overflow = ''
 })
 
-const getImageUrl = (name) => new URL(`../assets/images/${name}`, import.meta.url).href
+// 只打包設計頁實際用到的 9 張風格圖；
+// 若用 new URL(`../assets/images/${name}`) 動態組路徑，
+// Vite 會把整個 images 目錄（含未使用的 backGround.jpg）都打包進 dist。
+const styleImages = import.meta.glob('../assets/images/*風_*.jpg', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+})
+const styleImageByName = Object.fromEntries(
+  Object.entries(styleImages).map(([path, url]) => [path.split('/').pop(), url]),
+)
+const getImageUrl = (name) => styleImageByName[name] ?? ''
 </script>
 
 <style scoped>
